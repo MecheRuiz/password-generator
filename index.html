@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Generador de Contraseñas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>🔐 Generador de Contraseñas</h1>
+
+    <div class="output-row">
+      <input id="password" type="text" readonly placeholder="Tu contraseña aparecerá aquí" />
+      <button id="copyBtn" title="Copiar">Copiar</button>
+    </div>
+
+    <div class="controls">
+      <label>
+        Longitud: <span id="lengthVal">16</span>
+        <input id="length" type="range" min="8" max="64" value="16" />
+      </label>
+
+      <div class="grid">
+        <label><input type="checkbox" id="lower" checked /> Minúsculas (a-z)</label>
+        <label><input type="checkbox" id="upper" checked /> Mayúsculas (A-Z)</label>
+        <label><input type="checkbox" id="numbers" checked /> Números (0-9)</label>
+        <label><input type="checkbox" id="symbols" /> Símbolos (!@#$...)</label>
+        <label><input type="checkbox" id="noAmbiguous" checked /> Evitar ambiguos (O/0, l/1)</label>
+        <label><input type="checkbox" id="requireEach" checked /> Incluir al menos 1 de cada tipo</label>
+      </div>
+    </div>
+
+    <div class="meter">
+      <div id="strength" class="bar"></div>
+    </div>
+    <small id="hint" class="hint">Consejo: 16+ chars, mezcla de tipos.</small>
+
+    <div class="actions">
+      <button id="generateBtn">Generar</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
